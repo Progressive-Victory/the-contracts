@@ -1,7 +1,10 @@
 import z from 'zod';
 export declare enum PositionTypes {
     POSITION = 0,
-    GROUP = 1
+    POSITION_GROUP = 1,
+    PERMISSION_GROUP = 2,
+    DISPLAY_GROUP = 3,
+    ROLE_GROUP = 4
 }
 export declare enum RelationshipTypes {
     OWNER = 0,

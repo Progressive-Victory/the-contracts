@@ -3,7 +3,10 @@ import z from 'zod';
 export var PositionTypes;
 (function (PositionTypes) {
     PositionTypes[PositionTypes["POSITION"] = 0] = "POSITION";
-    PositionTypes[PositionTypes["GROUP"] = 1] = "GROUP";
+    PositionTypes[PositionTypes["POSITION_GROUP"] = 1] = "POSITION_GROUP";
+    PositionTypes[PositionTypes["PERMISSION_GROUP"] = 2] = "PERMISSION_GROUP";
+    PositionTypes[PositionTypes["DISPLAY_GROUP"] = 3] = "DISPLAY_GROUP";
+    PositionTypes[PositionTypes["ROLE_GROUP"] = 4] = "ROLE_GROUP";
 })(PositionTypes || (PositionTypes = {}));
 export var RelationshipTypes;
 (function (RelationshipTypes) {
