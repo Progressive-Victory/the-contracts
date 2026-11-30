@@ -1,5 +1,6 @@
 import z from 'zod';
 import { zPermission } from './Permission.js'
+import { PositionTypes, zPositionTypes } from './Position.js';
 
 export const zOrgChartVersion = z.object({
 	versionNumber: z.number().int().positive(),
@@ -9,33 +10,6 @@ export type OrgChartVersion = z.infer<typeof zOrgChartVersion>;
 
 export const zHandleSide = z.enum(['top', 'right', 'bottom', 'left'])
 export type HandleSide = z.infer<typeof zHandleSide>
-
-export enum PositionType {
-	POSITION = 0,
-	GROUP = 1
-}
-
-export const zOrgChartPosition = z.strictObject({
-    id: z.number().int().positive(),
-    name: z.string(),
-    coordinates: z
-        .strictObject({ x: z.number(), y: z.number() })
-        .optional(),
-    type: z.enum(PositionType),
-    seats: z.number().int().nonnegative().nullable(),
-    userIds: z.array(z.number().int()),
-    permissions: z.array(zPermission).default([]),
-    parentGroupId: z.number().int().positive().optional(),
-    groupBounds: z
-        .strictObject({
-            x: z.number().max(0),
-            y: z.number().max(0),
-            width: z.number().positive(),
-            height: z.number().positive(),
-        })
-        .optional(),
-})
-export type OrgChartPosition = z.infer<typeof zOrgChartPosition>
 
 export const zAnchorPoint = z.strictObject({
     id: z.string(),
@@ -60,6 +34,38 @@ const zBranchPointReference = z.strictObject({
     kind: z.literal('branchpoint'),
 })
 export type BranchPointReference = z.infer<typeof zBranchPointReference>
+
+export const zOrgChartPosition = z.strictObject({
+    id: z.number().int().positive(),
+    name: z.string(),
+    coordinates: z
+        .strictObject({ x: z.number(), y: z.number() })
+        .optional(),
+    type: zPositionTypes,
+    seats: z.number().int().nonnegative().nullable(),
+    userIds: z.array(z.number().int()),
+    permissions: z.array(zPermission).default([]),
+    parentGroupId: z.number().int().positive().optional(),
+    groupBounds: z
+        .strictObject({
+            x: z.number().max(0),
+            y: z.number().max(0),
+            width: z.number().positive(),
+            height: z.number().positive(),
+        })
+        .optional(),
+            groupLinePoints: z.array(
+        z.discriminatedUnion('kind', [
+            zAnchorPoint,
+            zWaypoint,
+            zBranchPointReference,
+        ])
+    ),
+    hidden: z.boolean(),
+})
+export type OrgChartPosition = z.infer<typeof zOrgChartPosition>
+
+
 
 const zBranchPoint = z.strictObject({
     id: z.string().min(1),
@@ -376,7 +382,7 @@ export const zChartDocument = z
                     path: ['positions', index, 'parentGroupId'],
                     message: `Unknown parent group ${position.parentGroupId}`,
                 })
-            else if (parent.type !== PositionType.GROUP)
+            else if (parent.type !== PositionTypes.POSITION_GROUP)
                 context.addIssue({
                     code: 'custom',
                     path: ['positions', index, 'parentGroupId'],
