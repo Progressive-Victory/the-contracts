@@ -1,4 +1,5 @@
 export * from './ActBlueDonorLinkRequest.js';
+export * from './ActBlueFundraisingTimeseriesRequest.js';
 export * from './ActBlueRequest.js';
 export * from './AuthRequest.js';
 export * from './CreateDiscordEventAttendeeRequest.js';
