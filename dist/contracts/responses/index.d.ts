@@ -1,4 +1,5 @@
 export * from './ActBlueFundraisingStatsResponse.js';
+export * from './ActBlueFundraisingTimeseriesResponse.js';
 export * from './AuthResponse.js';
 export * from './DiscordEventDetailsResponse.js';
 export * from './DiscordLoginResponse.js';
