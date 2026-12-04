@@ -1,6 +1,7 @@
 import z from 'zod';
 
 export const MAX_FUNDRAISING_TIMESERIES_BUCKETS = 400;
+export const MAX_FUNDRAISING_TIMESERIES_FORMS = 100;
 
 export const zFundraisingTimeseriesBucket = z
 	.object({
@@ -23,7 +24,10 @@ export const zActBlueFundraisingTimeseriesRequest = z.object({
 				),
 			{ message: 'Buckets must be in order and must not overlap' }
 		),
+	/** @deprecated Use `forms`. */
 	form: z.string().optional(),
+	/** Only these contribution forms; omit or leave empty for all forms. */
+	forms: z.array(z.string()).max(MAX_FUNDRAISING_TIMESERIES_FORMS).optional(),
 	refcode1: z.string().optional(),
 	refcode2: z.string().optional(),
 });
