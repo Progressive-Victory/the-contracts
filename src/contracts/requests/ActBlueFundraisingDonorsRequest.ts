@@ -12,6 +12,8 @@ export const zActBlueFundraisingDonorsRequest = z.object({
 		.min(1)
 		.max(MAX_FUNDRAISING_DONORS_LIMIT)
 		.optional(),
+	/** Only payments through these contribution forms; omit for all forms. */
+	forms: z.array(z.string()).optional(),
 });
 
 export type ActBlueFundraisingDonorsRequest = z.infer<
