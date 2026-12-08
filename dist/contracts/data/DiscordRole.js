@@ -1,4 +1,5 @@
 import z from 'zod';
+import { zDiscordUser } from './DiscordUser.js';
 export const zDiscordRole = z.object({
     discordRolePrimaryColor: z.string(),
     discordRoleSecondaryColor: z.string(),
@@ -11,6 +12,7 @@ export const zDiscordRole = z.object({
     name: z.string(),
     discordPosition: z.number().int(),
     unicodeEmoji: z.string().nullable(),
-    discordPermissions: z.coerce.bigint()
+    discordPermissions: z.coerce.bigint(),
+    members: z.array(zDiscordUser).optional()
 });
 //# sourceMappingURL=DiscordRole.js.map

@@ -12,6 +12,14 @@ export declare const zDiscordRole: z.ZodObject<{
     discordPosition: z.ZodNumber;
     unicodeEmoji: z.ZodNullable<z.ZodString>;
     discordPermissions: z.ZodCoercedBigInt<unknown>;
+    members: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        username: z.ZodString;
+        image: z.ZodString;
+        userId: z.ZodNullable<z.ZodNumber>;
+        email: z.ZodNullable<z.ZodString>;
+        status: z.ZodNullable<z.ZodEnum<typeof import("./DiscordUser.js").DiscordUserStatus>>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 export type DiscordRole = z.infer<typeof zDiscordRole>;
 //# sourceMappingURL=DiscordRole.d.ts.map
