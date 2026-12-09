@@ -25,6 +25,7 @@ export const zActBlueDonor = z.object({
 	email: z.string(),
 	phone: z.string().nullable(),
 	userId: z.number().optional(),
+	totalDonated: z.number().optional(),
 	contributions: z.array(zActBlueContribution).optional(),
 
 	membershipData: zMembership.optional(),

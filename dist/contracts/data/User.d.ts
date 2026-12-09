@@ -82,6 +82,7 @@ export declare const zUser: z.ZodObject<{
         email: z.ZodString;
         phone: z.ZodNullable<z.ZodString>;
         userId: z.ZodOptional<z.ZodNumber>;
+        totalDonated: z.ZodOptional<z.ZodNumber>;
         contributions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             createdAt: z.ZodCoercedDate<unknown>;
             orderNumber: z.ZodString;
@@ -254,6 +255,7 @@ export declare const zUser: z.ZodObject<{
             email: z.ZodString;
             phone: z.ZodNullable<z.ZodString>;
             userId: z.ZodOptional<z.ZodNumber>;
+            totalDonated: z.ZodOptional<z.ZodNumber>;
             contributions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 createdAt: z.ZodCoercedDate<unknown>;
                 orderNumber: z.ZodString;
@@ -370,6 +372,7 @@ export declare const zUser: z.ZodObject<{
         email: z.ZodString;
         phone: z.ZodNullable<z.ZodString>;
         userId: z.ZodOptional<z.ZodNumber>;
+        totalDonated: z.ZodOptional<z.ZodNumber>;
         contributions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             createdAt: z.ZodCoercedDate<unknown>;
             orderNumber: z.ZodString;
