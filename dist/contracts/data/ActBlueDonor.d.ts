@@ -20,6 +20,9 @@ export declare const zActBlueDonor: z.ZodObject<{
     email: z.ZodString;
     phone: z.ZodNullable<z.ZodString>;
     userId: z.ZodOptional<z.ZodNumber>;
+    totalDonated: z.ZodOptional<z.ZodNumber>;
+    lastDonationAmount: z.ZodOptional<z.ZodNumber>;
+    lastDonationAt: z.ZodOptional<z.ZodCoercedDate<unknown>>;
     contributions: z.ZodOptional<z.ZodArray<z.ZodObject<{
         createdAt: z.ZodCoercedDate<unknown>;
         orderNumber: z.ZodString;
