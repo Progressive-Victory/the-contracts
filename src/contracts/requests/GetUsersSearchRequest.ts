@@ -3,7 +3,7 @@ import { zSearchRequest } from './SearchRequest.js';
 import z from 'zod';
 
 export const zGetUsersSearchRequest = zSearchRequest.extend({
-	isDonor: zBoolQuery,
+	hasLinkedDonors: zBoolQuery,
 	roleIds: zIntArrayQuery,
 });
 

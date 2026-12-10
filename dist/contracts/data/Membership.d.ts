@@ -21,6 +21,14 @@ export declare enum ShirtSize {
     DoubleExtraLarge = "2XL"
 }
 export declare const zShirtSize: z.ZodEnum<typeof ShirtSize>;
+export declare const membershipTiers: readonly ["Dues Paying Member", "Premium Member", "Signature Member", "Inner Circle Member"];
+export declare const zMembershipTier: z.ZodEnum<{
+    "Dues Paying Member": "Dues Paying Member";
+    "Premium Member": "Premium Member";
+    "Signature Member": "Signature Member";
+    "Inner Circle Member": "Inner Circle Member";
+}>;
+export type MembershipTier = z.infer<typeof zMembershipTier>;
 export declare const zMembershipFulfillmentStatus: z.ZodEnum<typeof MembershipFulfillmentStatus>;
 export declare const zMembershipDeliverableStatus: z.ZodEnum<typeof MembershipDeliverableStatus>;
 export declare const zMembership: z.ZodObject<{

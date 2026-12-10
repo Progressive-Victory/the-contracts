@@ -24,6 +24,13 @@ export var ShirtSize;
     ShirtSize["DoubleExtraLarge"] = "2XL";
 })(ShirtSize || (ShirtSize = {}));
 export const zShirtSize = z.enum(ShirtSize);
+export const membershipTiers = [
+    'Dues Paying Member',
+    'Premium Member',
+    'Signature Member',
+    'Inner Circle Member',
+];
+export const zMembershipTier = z.enum(membershipTiers);
 export const zMembershipFulfillmentStatus = z.enum(MembershipFulfillmentStatus);
 export const zMembershipDeliverableStatus = z.enum(MembershipDeliverableStatus);
 export const zMembership = z.object({

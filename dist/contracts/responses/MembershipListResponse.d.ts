@@ -1,4 +1,21 @@
 import z from 'zod';
+export declare const zMembershipSummary: z.ZodObject<{
+    tier: z.ZodNullable<z.ZodEnum<{
+        "Dues Paying Member": "Dues Paying Member";
+        "Premium Member": "Premium Member";
+        "Signature Member": "Signature Member";
+        "Inner Circle Member": "Inner Circle Member";
+    }>>;
+    isActive: z.ZodBoolean;
+    activeAmount: z.ZodNullable<z.ZodNumber>;
+    totalAmount: z.ZodNumber;
+    monthsPaid: z.ZodInt;
+    firstPaidAt: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+    lastPaidAt: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+    memberSince: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+    contributionCount: z.ZodInt;
+}, z.core.$strip>;
+export type MembershipSummary = z.infer<typeof zMembershipSummary>;
 export declare const zMembershipsResponsePacket: z.ZodObject<{
     donor: z.ZodObject<{
         firstname: z.ZodString;
@@ -552,6 +569,22 @@ export declare const zMembershipsResponsePacket: z.ZodObject<{
             }, z.core.$strip>>;
         }, z.core.$strip>>>;
     }, z.core.$strip>>;
+    summary: z.ZodObject<{
+        tier: z.ZodNullable<z.ZodEnum<{
+            "Dues Paying Member": "Dues Paying Member";
+            "Premium Member": "Premium Member";
+            "Signature Member": "Signature Member";
+            "Inner Circle Member": "Inner Circle Member";
+        }>>;
+        isActive: z.ZodBoolean;
+        activeAmount: z.ZodNullable<z.ZodNumber>;
+        totalAmount: z.ZodNumber;
+        monthsPaid: z.ZodInt;
+        firstPaidAt: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+        lastPaidAt: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+        memberSince: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+        contributionCount: z.ZodInt;
+    }, z.core.$strip>;
 }, z.core.$strip>;
 export type MembershipsResponsePacket = z.infer<typeof zMembershipsResponsePacket>;
 //# sourceMappingURL=MembershipListResponse.d.ts.map

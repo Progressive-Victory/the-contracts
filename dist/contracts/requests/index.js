@@ -1,5 +1,6 @@
 export * from './ActBlueContributionsSearchRequest.js';
 export * from './ActBlueDonorLinkRequest.js';
+export * from './ActBlueDonorsSearchRequest.js';
 export * from './ActBlueFundraisingTimeseriesRequest.js';
 export * from './ActBlueFundraisingDonorsRequest.js';
 export * from './ActBlueFundraisingFormsRequest.js';
