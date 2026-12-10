@@ -17,6 +17,7 @@ export * from './CreatePositionRequest.js';
 export * from './CreateRoleRequest.js';
 export * from './DeleteDiscordWarnRequest.js';
 export * from './GetDiscordEventAttendanceRequest.js';
+export * from './GetDiscordRolesSearchRequest.js';
 export * from './GetDiscordUsersByUsersRequest.js';
 export * from './GetDiscordWarnsRequest.js';
 export * from './GetRolesSearchRequest.js';
