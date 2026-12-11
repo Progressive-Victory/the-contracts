@@ -1,5 +1,5 @@
-import { membershipTiers } from '../data/Membership.js';
 import { zBoolQuery } from '../../util/types.js';
+import { membershipTiers } from '../data/Membership.js';
 import { zSearchRequest } from './SearchRequest.js';
 import z from 'zod';
 export const zMembershipSearchRequest = zSearchRequest.extend({

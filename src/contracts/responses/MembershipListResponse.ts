@@ -30,3 +30,12 @@ export const zMembershipsResponsePacket = z.object({
 export type MembershipsResponsePacket = z.infer<
 	typeof zMembershipsResponsePacket
 >;
+export const zMembershipCountsResponse = z.object({
+	total: z.int(),
+	active: z.int(),
+	eligible: z.int(),
+});
+
+export type MembershipCountsResponse = z.infer<
+	typeof zMembershipCountsResponse
+>;

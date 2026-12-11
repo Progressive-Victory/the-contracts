@@ -587,4 +587,10 @@ export declare const zMembershipsResponsePacket: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type MembershipsResponsePacket = z.infer<typeof zMembershipsResponsePacket>;
+export declare const zMembershipCountsResponse: z.ZodObject<{
+    total: z.ZodInt;
+    active: z.ZodInt;
+    eligible: z.ZodInt;
+}, z.core.$strip>;
+export type MembershipCountsResponse = z.infer<typeof zMembershipCountsResponse>;
 //# sourceMappingURL=MembershipListResponse.d.ts.map

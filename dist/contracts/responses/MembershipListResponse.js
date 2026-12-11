@@ -22,4 +22,9 @@ export const zMembershipsResponsePacket = z.object({
     user: zUser.nullable(),
     summary: zMembershipSummary,
 });
+export const zMembershipCountsResponse = z.object({
+    total: z.int(),
+    active: z.int(),
+    eligible: z.int(),
+});
 //# sourceMappingURL=MembershipListResponse.js.map
