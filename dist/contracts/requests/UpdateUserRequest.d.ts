@@ -23,7 +23,6 @@ export declare const zUpdateUserRequest: z.ZodObject<{
     acceptedAlerts: z.ZodOptional<z.ZodBoolean>;
     verified: z.ZodOptional<z.ZodBoolean>;
     onboardingStage: z.ZodOptional<z.ZodEnum<typeof import("../data/OnboardingStage.js").OnboardingStage>>;
-    lastSmsCode: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     lastSmsCodeSendTimeUtc: z.ZodOptional<z.ZodNullable<z.ZodCoercedDate<unknown>>>;
     status: z.ZodOptional<z.ZodEnum<typeof import("../data/User.js").UserStatus>>;
     joinedAtUtc: z.ZodOptional<z.ZodNullable<z.ZodCoercedDate<unknown>>>;

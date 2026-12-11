@@ -5,7 +5,7 @@ export enum MembershipDeliverableStatus {
 	NotStarted = 1,
 	Printed = 2,
 	InTransit = 3,
-	Recieved = 4,
+	Received = 4,
 	Returned = 5,
 }
 

@@ -16,7 +16,6 @@ export const zUpdateUserRequest = zMutationRequest
     acceptedAlerts: z.boolean().optional(),
     verified: z.boolean().optional(),
     onboardingStage: zOnboardingStage.optional(),
-    lastSmsCode: z.number().nullish(),
     lastSmsCodeSendTimeUtc: z.coerce.date().nullish(),
     status: zUserStatus.optional(),
     joinedAtUtc: z.coerce.date().nullish(),

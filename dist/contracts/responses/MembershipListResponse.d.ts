@@ -145,7 +145,6 @@ export declare const zMembershipsResponsePacket: z.ZodObject<{
         acceptedAlerts: z.ZodBoolean;
         verified: z.ZodBoolean;
         onboardingStage: z.ZodEnum<typeof import("../data/OnboardingStage.js").OnboardingStage>;
-        lastSmsCode: z.ZodNullable<z.ZodNumber>;
         lastSmsCodeSendTimeUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
         status: z.ZodEnum<typeof import("../data/User.js").UserStatus>;
         createdAtUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
@@ -320,7 +319,6 @@ export declare const zMembershipsResponsePacket: z.ZodObject<{
             acceptedAlerts: z.ZodBoolean;
             verified: z.ZodBoolean;
             onboardingStage: z.ZodEnum<typeof import("../data/OnboardingStage.js").OnboardingStage>;
-            lastSmsCode: z.ZodNullable<z.ZodNumber>;
             lastSmsCodeSendTimeUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
             status: z.ZodEnum<typeof import("../data/User.js").UserStatus>;
             createdAtUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
