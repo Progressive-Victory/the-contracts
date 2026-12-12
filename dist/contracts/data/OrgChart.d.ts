@@ -1,5 +1,5 @@
-import z from 'zod';
 import { PositionTypes } from './Position.js';
+import z from 'zod';
 export declare const zOrgChartVersion: z.ZodObject<{
     versionNumber: z.ZodNumber;
     fileHref: z.ZodString;
@@ -92,7 +92,7 @@ declare const zBranchPoint: z.ZodObject<{
 }, z.core.$strict>;
 export type BranchPoint = z.infer<typeof zBranchPoint>;
 export type LinePointData = AnchorPoint | Waypoint | BranchPointReference;
-export type ResolvedBranchPoint = BranchPointReference & Pick<BranchPoint, "coordinates">;
+export type ResolvedBranchPoint = BranchPointReference & Pick<BranchPoint, 'coordinates'>;
 export declare const zLine: z.ZodObject<{
     id: z.ZodString;
     points: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{

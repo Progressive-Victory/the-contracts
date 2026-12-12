@@ -1,6 +1,6 @@
-import z from 'zod';
 import { zPermission } from './Permission.js';
 import { PositionTypes, zPositionTypes } from './Position.js';
+import z from 'zod';
 export const zOrgChartVersion = z.object({
     versionNumber: z.number().int().positive(),
     fileHref: z.string(),
@@ -27,9 +27,7 @@ const zBranchPointReference = z.strictObject({
 export const zOrgChartPosition = z.strictObject({
     id: z.number().int().positive(),
     name: z.string(),
-    coordinates: z
-        .strictObject({ x: z.number(), y: z.number() })
-        .optional(),
+    coordinates: z.strictObject({ x: z.number(), y: z.number() }).optional(),
     type: zPositionTypes,
     seats: z.number().int().nonnegative().nullable(),
     userIds: z.array(z.number().int()),

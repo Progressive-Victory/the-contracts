@@ -10,11 +10,11 @@ export const zUploadImageRequest = z.object({
 });
 export const zUploadFileRequest = z.object({
     file: z.custom((val) => {
-        if (!val || typeof val !== "object")
+        if (!val || typeof val !== 'object')
             return false;
         return 'file' in val && 'filename' in val && 'mimetype' in val;
     }, {
-        message: 'Input must be a valid multipart file'
-    })
+        message: 'Input must be a valid multipart file',
+    }),
 });
 //# sourceMappingURL=UploadFileRequest.js.map
