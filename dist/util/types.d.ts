@@ -9,4 +9,5 @@ export declare const zStringQuery: z.ZodOptional<z.ZodString>;
 export declare const zStringParam: z.ZodString;
 export declare const zEnumQuery: <const T extends util.EnumLike>(entries: T) => z.ZodOptional<z.ZodEnum<T>>;
 export declare const zIntArrayQuery: z.ZodOptional<z.ZodPipe<z.ZodString, z.ZodTransform<number[], string>>>;
+export declare const zStateArrayQuery: z.ZodOptional<z.ZodPipe<z.ZodPipe<z.ZodString, z.ZodTransform<string[], string>>, z.ZodArray<z.ZodString>>>;
 //# sourceMappingURL=types.d.ts.map

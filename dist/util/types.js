@@ -27,4 +27,9 @@ export const zIntArrayQuery = z
     return parsed;
 })
     .optional();
+export const zStateArrayQuery = z
+    .string()
+    .transform((list) => list.split(',').map((item) => item.trim().toUpperCase()))
+    .pipe(z.array(z.string().regex(/^[A-Z]{2}$/, 'States must be two-letter codes')))
+    .optional();
 //# sourceMappingURL=types.js.map

@@ -11,6 +11,11 @@ export declare const zGetUsersSearchRequest: z.ZodObject<{
         false: "false";
     }>, z.ZodTransform<boolean, "true" | "false">>>;
     roleIds: z.ZodOptional<z.ZodPipe<z.ZodString, z.ZodTransform<number[], string>>>;
+    states: z.ZodOptional<z.ZodPipe<z.ZodPipe<z.ZodString, z.ZodTransform<string[], string>>, z.ZodArray<z.ZodString>>>;
+    hasState: z.ZodOptional<z.ZodPipe<z.ZodEnum<{
+        true: "true";
+        false: "false";
+    }>, z.ZodTransform<boolean, "true" | "false">>>;
 }, z.core.$strip>;
 export type GetUsersSearchRequest = z.infer<typeof zGetUsersSearchRequest>;
 //# sourceMappingURL=GetUsersSearchRequest.d.ts.map
