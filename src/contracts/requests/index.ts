@@ -12,12 +12,13 @@ export * from './CreateDiscordUserRequest.js';
 export * from './CreateDiscordWarnRequest.js';
 export * from './CreateEndorsementRequest.js';
 export * from './CreateNdaFormRequest.js';
+export * from './CreateOrUpdateDiscordRoleRequest.js';
 export * from './CreatePermissionRequest.js';
 export * from './CreatePositionRequest.js';
 export * from './CreateRoleRequest.js';
 export * from './DeleteDiscordWarnRequest.js';
 export * from './GetDiscordEventAttendanceRequest.js';
-export * from './GetDiscordRolesSearchRequest.js'
+export * from './GetDiscordRolesSearchRequest.js';
 export * from './GetDiscordUsersByUsersRequest.js';
 export * from './GetDiscordWarnsRequest.js';
 export * from './GetRolesSearchRequest.js';
