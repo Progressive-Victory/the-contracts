@@ -23,6 +23,7 @@ export declare const zPositionHierarchyResponse: z.ZodObject<{
         lastName: z.ZodNullable<z.ZodString>;
         aliases: z.ZodArray<z.ZodString>;
         preferredPronouns: z.ZodNullable<z.ZodString>;
+        verificationStatus: z.ZodEnum<typeof import("../data/VerificationStatus.js").VerificationStatus>;
         discordUsers: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             username: z.ZodString;

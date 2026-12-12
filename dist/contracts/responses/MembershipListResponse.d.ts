@@ -288,6 +288,7 @@ export declare const zMembershipsResponsePacket: z.ZodObject<{
                 name: z.ZodString;
             }, z.core.$strip>>;
         }, z.core.$strip>>>;
+        verificationStatus: z.ZodEnum<typeof import("../data/VerificationStatus.js").VerificationStatus>;
         history: z.ZodOptional<z.ZodArray<z.ZodObject<{
             historyId: z.ZodInt;
             historyType: z.ZodEnum<typeof import("../data/UpdateHistory.js").UpdateHistoryType>;

@@ -7,6 +7,7 @@ import { zPosition } from './Position.js';
 import { zRole } from './Role.js';
 import { zUpdateHistory } from './UpdateHistory.js';
 import { zUserAddress } from './UserAddress.js';
+import { zVerificationStatus } from './VerificationStatus.js';
 import z from 'zod';
 export var UserStatus;
 (function (UserStatus) {
@@ -69,6 +70,7 @@ const zBaseUser = z.object({
     positions: z.array(zPosition).optional(),
 });
 export const zUser = zBaseUser.extend({
+    verificationStatus: zVerificationStatus,
     history: z.array(zUpdateHistory(zBaseUser)).optional(),
     donorHistory: z.array(zUpdateHistory(zActBlueDonor)).optional(),
 });

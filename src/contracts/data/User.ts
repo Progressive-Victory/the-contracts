@@ -11,6 +11,7 @@ import { zPosition } from './Position.js';
 import { zRole } from './Role.js';
 import { zUpdateHistory } from './UpdateHistory.js';
 import { zUserAddress } from './UserAddress.js';
+import { zVerificationStatus } from './VerificationStatus.js';
 import z from 'zod';
 
 export enum UserStatus {
@@ -80,6 +81,7 @@ const zBaseUser = z.object({
 });
 
 export const zUser = zBaseUser.extend({
+	verificationStatus: zVerificationStatus,
 	history: z.array(zUpdateHistory(zBaseUser)).optional(),
 	donorHistory: z.array(zUpdateHistory(zActBlueDonor)).optional(),
 });

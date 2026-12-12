@@ -1,3 +1,4 @@
+import { VerificationStatus } from '../data/index.js';
 import z from 'zod';
 export declare const zGetUsersSearchRequest: z.ZodObject<{
     page: z.ZodOptional<z.ZodPipe<z.ZodPipe<z.ZodString, z.ZodTransform<number, string>>, z.ZodNumber>>;
@@ -16,6 +17,7 @@ export declare const zGetUsersSearchRequest: z.ZodObject<{
         true: "true";
         false: "false";
     }>, z.ZodTransform<boolean, "true" | "false">>>;
+    verificationStatus: z.ZodOptional<z.ZodEnum<typeof VerificationStatus>>;
 }, z.core.$strip>;
 export type GetUsersSearchRequest = z.infer<typeof zGetUsersSearchRequest>;
 //# sourceMappingURL=GetUsersSearchRequest.d.ts.map

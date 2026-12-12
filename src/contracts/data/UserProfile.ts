@@ -1,4 +1,5 @@
 import { zDiscordUser } from './DiscordUser.js';
+import { zVerificationStatus } from './VerificationStatus.js';
 import z from 'zod';
 
 export const zUserProfile = z.object({
@@ -9,6 +10,7 @@ export const zUserProfile = z.object({
 	lastName: z.string().nullable(),
 	aliases: z.array(z.string()),
 	preferredPronouns: z.string().nullable(),
+	verificationStatus: zVerificationStatus,
 	discordUsers: z.array(zDiscordUser),
 });
 

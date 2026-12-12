@@ -31,4 +31,5 @@ export * from './UpdateHistory.js';
 export * from './User.js';
 export * from './UserAddress.js';
 export * from './UserProfile.js';
+export * from './VerificationStatus.js';
 //# sourceMappingURL=index.js.map

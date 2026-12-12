@@ -173,6 +173,7 @@ export declare const zUser: z.ZodObject<{
             name: z.ZodString;
         }, z.core.$strip>>;
     }, z.core.$strip>>>;
+    verificationStatus: z.ZodEnum<typeof import("./VerificationStatus.js").VerificationStatus>;
     history: z.ZodOptional<z.ZodArray<z.ZodObject<{
         historyId: z.ZodInt;
         historyType: z.ZodEnum<typeof import("./UpdateHistory.js").UpdateHistoryType>;
