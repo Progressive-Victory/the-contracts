@@ -5,7 +5,7 @@ export enum MembershipDeliverableStatus {
 	NotStarted = 1,
 	Printed = 2,
 	InTransit = 3,
-	Recieved = 4,
+	Received = 4,
 	Returned = 5,
 }
 
@@ -25,6 +25,17 @@ export enum ShirtSize {
 }
 
 export const zShirtSize = z.enum(ShirtSize);
+
+export const membershipTiers = [
+	'Dues Paying Member',
+	'Premium Member',
+	'Signature Member',
+	'Inner Circle Member',
+] as const;
+
+export const zMembershipTier = z.enum(membershipTiers);
+
+export type MembershipTier = z.infer<typeof zMembershipTier>;
 
 export const zMembershipFulfillmentStatus = z.enum(MembershipFulfillmentStatus);
 

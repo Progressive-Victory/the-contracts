@@ -6,7 +6,7 @@ export declare const zGetUsersSearchRequest: z.ZodObject<{
     sortField: z.ZodOptional<z.ZodString>;
     query: z.ZodOptional<z.ZodString>;
     sort: z.ZodOptional<z.ZodEnum<typeof import("./SearchRequest.js").SortDirection>>;
-    isDonor: z.ZodOptional<z.ZodPipe<z.ZodEnum<{
+    hasLinkedDonors: z.ZodOptional<z.ZodPipe<z.ZodEnum<{
         true: "true";
         false: "false";
     }>, z.ZodTransform<boolean, "true" | "false">>>;

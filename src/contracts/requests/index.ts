@@ -1,5 +1,6 @@
 export * from './ActBlueContributionsSearchRequest.js';
 export * from './ActBlueDonorLinkRequest.js';
+export * from './ActBlueDonorsSearchRequest.js';
 export * from './ActBlueFundraisingTimeseriesRequest.js';
 export * from './ActBlueFundraisingDonorsRequest.js';
 export * from './ActBlueFundraisingFormsRequest.js';
@@ -26,6 +27,7 @@ export * from './GetUsersSearchRequest.js';
 export * from './MembershipEvalBackfillRequest.js';
 export * from './MembershipSearchRequest.js';
 export * from './MutationRequest.js';
+export * from './SaveMembershipsRequest.js';
 export * from './SearchRequest.js';
 export * from './SolidarityPostUserRequest.js';
 export * from './UpdateDiscordEventRequest.js';

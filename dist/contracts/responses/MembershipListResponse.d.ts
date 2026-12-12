@@ -1,4 +1,21 @@
 import z from 'zod';
+export declare const zMembershipSummary: z.ZodObject<{
+    tier: z.ZodNullable<z.ZodEnum<{
+        "Dues Paying Member": "Dues Paying Member";
+        "Premium Member": "Premium Member";
+        "Signature Member": "Signature Member";
+        "Inner Circle Member": "Inner Circle Member";
+    }>>;
+    isActive: z.ZodBoolean;
+    activeAmount: z.ZodNullable<z.ZodNumber>;
+    totalAmount: z.ZodNumber;
+    monthsPaid: z.ZodInt;
+    firstPaidAt: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+    lastPaidAt: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+    memberSince: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+    contributionCount: z.ZodInt;
+}, z.core.$strip>;
+export type MembershipSummary = z.infer<typeof zMembershipSummary>;
 export declare const zMembershipsResponsePacket: z.ZodObject<{
     donor: z.ZodObject<{
         firstname: z.ZodString;
@@ -128,7 +145,6 @@ export declare const zMembershipsResponsePacket: z.ZodObject<{
         acceptedAlerts: z.ZodBoolean;
         verified: z.ZodBoolean;
         onboardingStage: z.ZodEnum<typeof import("../data/OnboardingStage.js").OnboardingStage>;
-        lastSmsCode: z.ZodNullable<z.ZodNumber>;
         lastSmsCodeSendTimeUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
         status: z.ZodEnum<typeof import("../data/User.js").UserStatus>;
         createdAtUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
@@ -303,7 +319,6 @@ export declare const zMembershipsResponsePacket: z.ZodObject<{
             acceptedAlerts: z.ZodBoolean;
             verified: z.ZodBoolean;
             onboardingStage: z.ZodEnum<typeof import("../data/OnboardingStage.js").OnboardingStage>;
-            lastSmsCode: z.ZodNullable<z.ZodNumber>;
             lastSmsCodeSendTimeUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
             status: z.ZodEnum<typeof import("../data/User.js").UserStatus>;
             createdAtUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
@@ -552,6 +567,28 @@ export declare const zMembershipsResponsePacket: z.ZodObject<{
             }, z.core.$strip>>;
         }, z.core.$strip>>>;
     }, z.core.$strip>>;
+    summary: z.ZodObject<{
+        tier: z.ZodNullable<z.ZodEnum<{
+            "Dues Paying Member": "Dues Paying Member";
+            "Premium Member": "Premium Member";
+            "Signature Member": "Signature Member";
+            "Inner Circle Member": "Inner Circle Member";
+        }>>;
+        isActive: z.ZodBoolean;
+        activeAmount: z.ZodNullable<z.ZodNumber>;
+        totalAmount: z.ZodNumber;
+        monthsPaid: z.ZodInt;
+        firstPaidAt: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+        lastPaidAt: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+        memberSince: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+        contributionCount: z.ZodInt;
+    }, z.core.$strip>;
 }, z.core.$strip>;
 export type MembershipsResponsePacket = z.infer<typeof zMembershipsResponsePacket>;
+export declare const zMembershipCountsResponse: z.ZodObject<{
+    total: z.ZodInt;
+    active: z.ZodInt;
+    eligible: z.ZodInt;
+}, z.core.$strip>;
+export type MembershipCountsResponse = z.infer<typeof zMembershipCountsResponse>;
 //# sourceMappingURL=MembershipListResponse.d.ts.map

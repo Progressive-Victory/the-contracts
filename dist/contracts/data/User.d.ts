@@ -30,7 +30,6 @@ export declare const zUser: z.ZodObject<{
     acceptedAlerts: z.ZodBoolean;
     verified: z.ZodBoolean;
     onboardingStage: z.ZodEnum<typeof import("./OnboardingStage.js").OnboardingStage>;
-    lastSmsCode: z.ZodNullable<z.ZodNumber>;
     lastSmsCodeSendTimeUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
     status: z.ZodEnum<typeof UserStatus>;
     createdAtUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
@@ -205,7 +204,6 @@ export declare const zUser: z.ZodObject<{
         acceptedAlerts: z.ZodBoolean;
         verified: z.ZodBoolean;
         onboardingStage: z.ZodEnum<typeof import("./OnboardingStage.js").OnboardingStage>;
-        lastSmsCode: z.ZodNullable<z.ZodNumber>;
         lastSmsCodeSendTimeUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
         status: z.ZodEnum<typeof UserStatus>;
         createdAtUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;

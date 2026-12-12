@@ -5,7 +5,7 @@ export var MembershipDeliverableStatus;
     MembershipDeliverableStatus[MembershipDeliverableStatus["NotStarted"] = 1] = "NotStarted";
     MembershipDeliverableStatus[MembershipDeliverableStatus["Printed"] = 2] = "Printed";
     MembershipDeliverableStatus[MembershipDeliverableStatus["InTransit"] = 3] = "InTransit";
-    MembershipDeliverableStatus[MembershipDeliverableStatus["Recieved"] = 4] = "Recieved";
+    MembershipDeliverableStatus[MembershipDeliverableStatus["Received"] = 4] = "Received";
     MembershipDeliverableStatus[MembershipDeliverableStatus["Returned"] = 5] = "Returned";
 })(MembershipDeliverableStatus || (MembershipDeliverableStatus = {}));
 export var MembershipFulfillmentStatus;
@@ -24,6 +24,13 @@ export var ShirtSize;
     ShirtSize["DoubleExtraLarge"] = "2XL";
 })(ShirtSize || (ShirtSize = {}));
 export const zShirtSize = z.enum(ShirtSize);
+export const membershipTiers = [
+    'Dues Paying Member',
+    'Premium Member',
+    'Signature Member',
+    'Inner Circle Member',
+];
+export const zMembershipTier = z.enum(membershipTiers);
 export const zMembershipFulfillmentStatus = z.enum(MembershipFulfillmentStatus);
 export const zMembershipDeliverableStatus = z.enum(MembershipDeliverableStatus);
 export const zMembership = z.object({
