@@ -1,4 +1,4 @@
-import { zBoolQuery, zEnumQuery, zIntArrayQuery, zStateArrayQuery, } from '../../util/index.js';
+import { zBoolQuery, zEnumQuery, zIntArrayQuery, zIntQuery, zStateArrayQuery, } from '../../util/index.js';
 import { VerificationStatus } from '../data/index.js';
 import { zSearchRequest } from './SearchRequest.js';
 export const zGetUsersSearchRequest = zSearchRequest.extend({
@@ -7,5 +7,8 @@ export const zGetUsersSearchRequest = zSearchRequest.extend({
     states: zStateArrayQuery,
     hasState: zBoolQuery,
     verificationStatus: zEnumQuery(VerificationStatus),
+    minAge: zIntQuery,
+    maxAge: zIntQuery,
+    hasBirthdate: zBoolQuery,
 });
 //# sourceMappingURL=GetUsersSearchRequest.js.map

@@ -2,6 +2,7 @@ import {
 	zBoolQuery,
 	zEnumQuery,
 	zIntArrayQuery,
+	zIntQuery,
 	zStateArrayQuery,
 } from '../../util/index.js';
 import { VerificationStatus } from '../data/index.js';
@@ -14,6 +15,9 @@ export const zGetUsersSearchRequest = zSearchRequest.extend({
 	states: zStateArrayQuery,
 	hasState: zBoolQuery,
 	verificationStatus: zEnumQuery(VerificationStatus),
+	minAge: zIntQuery,
+	maxAge: zIntQuery,
+	hasBirthdate: zBoolQuery,
 });
 
 export type GetUsersSearchRequest = z.infer<typeof zGetUsersSearchRequest>;
