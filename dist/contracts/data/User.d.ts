@@ -11,6 +11,7 @@ export declare const zUser: z.ZodObject<{
     preferredName: z.ZodNullable<z.ZodString>;
     firstName: z.ZodNullable<z.ZodString>;
     lastName: z.ZodNullable<z.ZodString>;
+    preferredPronouns: z.ZodNullable<z.ZodString>;
     birthdate: z.ZodNullable<z.ZodCoercedDate<unknown>>;
     location: z.ZodNullable<z.ZodObject<{
         zip: z.ZodInt;
@@ -81,6 +82,9 @@ export declare const zUser: z.ZodObject<{
         email: z.ZodString;
         phone: z.ZodNullable<z.ZodString>;
         userId: z.ZodOptional<z.ZodNumber>;
+        totalDonated: z.ZodOptional<z.ZodNumber>;
+        lastDonationAmount: z.ZodOptional<z.ZodNumber>;
+        lastDonationAt: z.ZodOptional<z.ZodCoercedDate<unknown>>;
         contributions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             createdAt: z.ZodCoercedDate<unknown>;
             orderNumber: z.ZodString;
@@ -155,6 +159,21 @@ export declare const zUser: z.ZodObject<{
             benefitsShipped: z.ZodBoolean;
         }, z.core.$strip>>;
     }, z.core.$strip>>>;
+    positions: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodInt;
+        name: z.ZodString;
+        childRelationships: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            type: z.ZodEnum<typeof import("./Position.js").RelationshipTypes>;
+        }, z.core.$strip>>;
+        userIds: z.ZodArray<z.ZodInt>;
+        type: z.ZodEnum<typeof import("./Position.js").PositionTypes>;
+        seats: z.ZodNullable<z.ZodInt>;
+        permissions: z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            name: z.ZodString;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>>;
     history: z.ZodOptional<z.ZodArray<z.ZodObject<{
         historyId: z.ZodInt;
         historyType: z.ZodEnum<typeof import("./UpdateHistory.js").UpdateHistoryType>;
@@ -167,6 +186,7 @@ export declare const zUser: z.ZodObject<{
         preferredName: z.ZodNullable<z.ZodString>;
         firstName: z.ZodNullable<z.ZodString>;
         lastName: z.ZodNullable<z.ZodString>;
+        preferredPronouns: z.ZodNullable<z.ZodString>;
         birthdate: z.ZodNullable<z.ZodCoercedDate<unknown>>;
         location: z.ZodNullable<z.ZodObject<{
             zip: z.ZodInt;
@@ -237,6 +257,9 @@ export declare const zUser: z.ZodObject<{
             email: z.ZodString;
             phone: z.ZodNullable<z.ZodString>;
             userId: z.ZodOptional<z.ZodNumber>;
+            totalDonated: z.ZodOptional<z.ZodNumber>;
+            lastDonationAmount: z.ZodOptional<z.ZodNumber>;
+            lastDonationAt: z.ZodOptional<z.ZodCoercedDate<unknown>>;
             contributions: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 createdAt: z.ZodCoercedDate<unknown>;
                 orderNumber: z.ZodString;
@@ -311,6 +334,21 @@ export declare const zUser: z.ZodObject<{
                 benefitsShipped: z.ZodBoolean;
             }, z.core.$strip>>;
         }, z.core.$strip>>>;
+        positions: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            id: z.ZodInt;
+            name: z.ZodString;
+            childRelationships: z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                type: z.ZodEnum<typeof import("./Position.js").RelationshipTypes>;
+            }, z.core.$strip>>;
+            userIds: z.ZodArray<z.ZodInt>;
+            type: z.ZodEnum<typeof import("./Position.js").PositionTypes>;
+            seats: z.ZodNullable<z.ZodInt>;
+            permissions: z.ZodArray<z.ZodObject<{
+                id: z.ZodInt;
+                name: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>>>;
     donorHistory: z.ZodOptional<z.ZodArray<z.ZodObject<{
         historyId: z.ZodInt;
@@ -338,6 +376,9 @@ export declare const zUser: z.ZodObject<{
         email: z.ZodString;
         phone: z.ZodNullable<z.ZodString>;
         userId: z.ZodOptional<z.ZodNumber>;
+        totalDonated: z.ZodOptional<z.ZodNumber>;
+        lastDonationAmount: z.ZodOptional<z.ZodNumber>;
+        lastDonationAt: z.ZodOptional<z.ZodCoercedDate<unknown>>;
         contributions: z.ZodOptional<z.ZodArray<z.ZodObject<{
             createdAt: z.ZodCoercedDate<unknown>;
             orderNumber: z.ZodString;

@@ -12,6 +12,7 @@ export declare const zActBlueDonationPacket: z.ZodObject<{
     isPaypal: z.ZodBoolean;
     isMobile: z.ZodBoolean;
     isExpress: z.ZodBoolean;
+    isFirstDonation: z.ZodBoolean;
     recurringPeriod: z.ZodString;
     recurringDuration: z.ZodNullable<z.ZodNumber>;
     firstName: z.ZodString;

@@ -1,9 +1,12 @@
-import z from 'zod';
 import { zPermission } from './Permission.js';
+import z from 'zod';
 export var PositionTypes;
 (function (PositionTypes) {
     PositionTypes[PositionTypes["POSITION"] = 0] = "POSITION";
-    PositionTypes[PositionTypes["GROUP"] = 1] = "GROUP";
+    PositionTypes[PositionTypes["POSITION_GROUP"] = 1] = "POSITION_GROUP";
+    PositionTypes[PositionTypes["PERMISSION_GROUP"] = 2] = "PERMISSION_GROUP";
+    PositionTypes[PositionTypes["DISPLAY_GROUP"] = 3] = "DISPLAY_GROUP";
+    PositionTypes[PositionTypes["ROLE_GROUP"] = 4] = "ROLE_GROUP";
 })(PositionTypes || (PositionTypes = {}));
 export var RelationshipTypes;
 (function (RelationshipTypes) {
@@ -26,7 +29,7 @@ export const zPosition = z.object({
     childRelationships: z.array(zRelationship),
     userIds: z.array(z.int()),
     type: zPositionTypes,
-    seats: z.int(),
-    permissions: z.array(zPermission)
+    seats: z.int().nullable(),
+    permissions: z.array(zPermission),
 });
 //# sourceMappingURL=Position.js.map

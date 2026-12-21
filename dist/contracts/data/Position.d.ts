@@ -1,7 +1,10 @@
 import z from 'zod';
 export declare enum PositionTypes {
     POSITION = 0,
-    GROUP = 1
+    POSITION_GROUP = 1,
+    PERMISSION_GROUP = 2,
+    DISPLAY_GROUP = 3,
+    ROLE_GROUP = 4
 }
 export declare enum RelationshipTypes {
     OWNER = 0,
@@ -27,7 +30,7 @@ export declare const zPosition: z.ZodObject<{
     }, z.core.$strip>>;
     userIds: z.ZodArray<z.ZodInt>;
     type: z.ZodEnum<typeof PositionTypes>;
-    seats: z.ZodInt;
+    seats: z.ZodNullable<z.ZodInt>;
     permissions: z.ZodArray<z.ZodObject<{
         id: z.ZodInt;
         name: z.ZodString;

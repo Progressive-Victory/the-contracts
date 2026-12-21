@@ -14,6 +14,7 @@ export const zActBlueDonationPacket = z.object({
 	isPaypal: z.boolean(),
 	isMobile: z.boolean(),
 	isExpress: z.boolean(),
+	isFirstDonation: z.boolean(),
 	recurringPeriod: z.string(),
 	recurringDuration: z.number().nullable(),
 	firstName: z.string(),

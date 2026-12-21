@@ -5,8 +5,8 @@ export const zCreatePositionRequest = z.object({
 	name: z.string().max(100),
 	parentRelationships: z.array(zRelationship),
 	positionType: zPositionTypes,
-	seats: z.int(),
-	permission: z.array(zPermission)
+	seats: z.int().nullable(),
+	permission: z.array(zPermission),
 });
 
 export type CreatePositionRequest = z.infer<typeof zCreatePositionRequest>;

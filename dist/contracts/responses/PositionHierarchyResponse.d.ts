@@ -9,7 +9,7 @@ export declare const zPositionHierarchyResponse: z.ZodObject<{
         }, z.core.$strip>>;
         userIds: z.ZodArray<z.ZodInt>;
         type: z.ZodEnum<typeof import("../data/Position.js").PositionTypes>;
-        seats: z.ZodInt;
+        seats: z.ZodNullable<z.ZodInt>;
         permissions: z.ZodArray<z.ZodObject<{
             id: z.ZodInt;
             name: z.ZodString;
@@ -22,6 +22,7 @@ export declare const zPositionHierarchyResponse: z.ZodObject<{
         firstName: z.ZodNullable<z.ZodString>;
         lastName: z.ZodNullable<z.ZodString>;
         aliases: z.ZodArray<z.ZodString>;
+        preferredPronouns: z.ZodNullable<z.ZodString>;
         discordUsers: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             username: z.ZodString;

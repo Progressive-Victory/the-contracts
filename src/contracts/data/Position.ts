@@ -1,9 +1,12 @@
-import z from 'zod';
 import { zPermission } from './Permission.js';
+import z from 'zod';
 
 export enum PositionTypes {
 	POSITION = 0,
-	GROUP = 1,
+	POSITION_GROUP = 1,
+	PERMISSION_GROUP = 2,
+	DISPLAY_GROUP = 3,
+	ROLE_GROUP = 4,
 }
 
 export enum RelationshipTypes {
@@ -12,7 +15,7 @@ export enum RelationshipTypes {
 	SUPERVISOR = 2,
 	TEAM = 3,
 	ROLE = 4,
-	GROUP = 5
+	GROUP = 5,
 }
 
 export const zPositionTypes = z.enum(PositionTypes);
@@ -32,8 +35,8 @@ export const zPosition = z.object({
 	childRelationships: z.array(zRelationship),
 	userIds: z.array(z.int()),
 	type: zPositionTypes,
-	seats: z.int(),
-	permissions: z.array(zPermission)
+	seats: z.int().nullable(),
+	permissions: z.array(zPermission),
 });
 
 export type Position = z.infer<typeof zPosition>;

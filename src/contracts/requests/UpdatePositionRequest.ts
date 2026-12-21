@@ -6,8 +6,8 @@ export const zUpdatePositionRequest = z.object({
 	childRelationships: z.array(zRelationship).optional(),
 	userIds: z.array(z.int()).optional(),
 	positionType: zPositionTypes.optional(),
-	seats: z.int().optional(),
-	permissions: z.array(zPermission).optional()
+	seats: z.int().nullish(),
+	permissions: z.array(zPermission).optional(),
 });
 
 export type UpdatePositionRequest = z.infer<typeof zUpdatePositionRequest>;
