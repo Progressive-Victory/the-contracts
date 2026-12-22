@@ -14,6 +14,21 @@ export declare const zMembershipSearchRequest: z.ZodObject<{
         true: "true";
         false: "false";
     }>, z.ZodTransform<boolean, "true" | "false">>>;
+    isActive: z.ZodOptional<z.ZodPipe<z.ZodEnum<{
+        true: "true";
+        false: "false";
+    }>, z.ZodTransform<boolean, "true" | "false">>>;
+    hasLinkedUser: z.ZodOptional<z.ZodPipe<z.ZodEnum<{
+        true: "true";
+        false: "false";
+    }>, z.ZodTransform<boolean, "true" | "false">>>;
+    tier: z.ZodOptional<z.ZodEnum<{
+        "Dues Paying Member": "Dues Paying Member";
+        "Premium Member": "Premium Member";
+        "Signature Member": "Signature Member";
+        "Inner Circle Member": "Inner Circle Member";
+        none: "none";
+    }>>;
 }, z.core.$strip>;
 export type MembershipSearchRequest = z.infer<typeof zMembershipSearchRequest>;
 //# sourceMappingURL=MembershipSearchRequest.d.ts.map

@@ -1,0 +1,1 @@
+{"version":3,"file":"ActBlueDonorsSearchRequest.js","sourceRoot":"","sources":["../../../src/contracts/requests/ActBlueDonorsSearchRequest.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,UAAU,EAAE,MAAM,qBAAqB,CAAC;AACjD,OAAO,EAAE,cAAc,EAAE,MAAM,oBAAoB,CAAC;AAGpD,MAAM,CAAC,MAAM,2BAA2B,GAAG,cAAc,CAAC,MAAM,CAAC;IAChE,aAAa,EAAE,UAAU;CACzB,CAAC,CAAC"}
