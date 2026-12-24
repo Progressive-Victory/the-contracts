@@ -21,6 +21,9 @@ export declare const zPositionHierarchyResponse: z.ZodObject<{
         preferredName: z.ZodNullable<z.ZodString>;
         firstName: z.ZodNullable<z.ZodString>;
         lastName: z.ZodNullable<z.ZodString>;
+        birthdate: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+        createdAtUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
+        lastModifiedUtc: z.ZodNullable<z.ZodCoercedDate<unknown>>;
         aliases: z.ZodArray<z.ZodString>;
         preferredPronouns: z.ZodNullable<z.ZodString>;
         verificationStatus: z.ZodEnum<typeof import("../data/VerificationStatus.js").VerificationStatus>;
